@@ -1,7 +1,8 @@
-import { BrandMark, KeelDrawing } from "@quilla/ui";
+import { BrandMark } from "@quilla/ui";
 import { installationId } from "@quilla/database";
 import { repository } from "../../server/container";
 import { AuthForm } from "../../components/auth-form";
+
 /** The door shows the business behind it; before setup there is none to show. */
 function business() {
   try {
@@ -10,6 +11,7 @@ function business() {
     return undefined;
   }
 }
+
 export default async function Page({
   searchParams,
 }: {
@@ -21,18 +23,22 @@ export default async function Page({
     <main className="auth-page">
       <section className="auth-aside">
         <a href="/">
-          <BrandMark />
+          <BrandMark name="B2B Events" />
         </a>
-        <KeelDrawing />
-        <h2>{brand?.name ?? "Tu negocio, tus clientes y tu equipo."}</h2>
-        <p>
-          {brand?.tagline ??
-            "Lo contratado y cada conversación, en un mismo lugar."}
-        </p>
-        <small>Negocio de ejemplo · datos ficticios · pago simulado</small>
+        <div className="auth-aside-card">
+          <strong>B2B Events · Bodas &amp; Fiestas</strong>
+          <h2>Tu boda, producida sin límites.</h2>
+          <p>
+            {brand?.tagline ??
+              "Presupuestos, escaletas musicales y mensajes con tu equipo en un mismo lugar."}
+          </p>
+        </div>
+        <small>
+          B2B Events · tarifas orientativas · sin cobros en línea
+        </small>
       </section>
       <section className="auth-sheet">
-        <p className="eyebrow">Bienvenido a Quilla</p>
+        <p className="eyebrow">Bienvenido a B2B Events</p>
         <h1>Entra en tu cuenta</h1>
         <AuthForm demo={demo} journey={journey} />
       </section>

@@ -328,8 +328,8 @@ export default async function Page({
                 Edita un producto: nombre, preguntas, precios y condiciones.
               </li>
               <li>
-                O añade otro servicio desde una base: el seguro marítimo, un
-                taller de bicicletas o un seguro de coche.
+                O añade otro servicio desde una base: sesiones de DJ, un
+                seguro marítimo, un taller de bicicletas o un seguro de coche.
               </li>
               <li>
                 Prueba un presupuesto, revisa los cambios y publica. El menú

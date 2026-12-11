@@ -1,89 +1,86 @@
 export const productPromise =
-  "Quilla es un CRM de código abierto: presupuestos, contratos, incidencias y chat con tus clientes, listo para adaptarlo a tu negocio.";
+  "DJ para bodas, fiestas privadas y eventos de empresa. Consulta disponibilidad y solicita un presupuesto sin realizar pagos en línea.";
 export const productSubtitle =
-  "Seguros para viajes y trabajos profesionales en puertos y buques. El cliente contrata por pasos; el equipo gestiona presupuestos, pólizas, siniestros y mensajes.";
-/** What a visitor reads first: the insurer's own offer, not a description of the software. */
-export const siteHeadline = "Asegura tu viaje de trabajo a puerto.";
+  "B2B Events: producimos la fiesta de tu boda de principio a fin. DJ, sonido, iluminación escenográfica, saxo en directo y hora loca en un solo equipo.";
+/** What a visitor reads first: B2B Events' own offer. */
+export const siteHeadline = "La fiesta de tu boda y tu evento, inolvidable.";
 export const siteLede =
-  "Seguro por días para peritos, inspectores y supervisores que trabajan en puertos y buques. Pon tu viaje y ve el precio antes de dar un solo dato.";
+  "Organizamos la música, el sonido, la iluminación y los momentos en directo de tu boda o evento privado. Cuéntanos la fecha y la finca y preparamos tu propuesta.";
 export const demoNotice =
-  "Negocio de ejemplo · datos ficticios · pago simulado";
+  "B2B Events · tarifas orientativas de ejemplo · sin pagos en línea";
 export const repositoryUrl = "https://github.com/AdrianAlonsoDev/quilla";
 /** The cover in three answers, in the words of the published conditions. */
 export const coverFacts = [
   [
-    "A quién cubre",
-    "A un profesional que viaja para inspeccionar o supervisar trabajos en puertos y buques.",
+    "DJ y dirección musical",
+    "Sesiones diseñadas a medida desde el cóctel y los momentos clave hasta el último tema de madrugada, sin cortes ni improvisaciones.",
   ],
   [
-    "Qué no cubre",
-    "No es un seguro del casco del barco ni de mercancías. No incluye tareas de tripulación ni manipulación directa de carga.",
+    "Sonido e iluminación escénica",
+    "Cabinas artesanales, audio calibrado para fincas y salones, guirnaldas micro-LED y diseño de luz cálida para cada espacio.",
   ],
   [
-    "Si pasa algo",
-    "Comunicas el siniestro desde tu área de cliente, aportas los documentos y hablas con el equipo en el mismo hilo.",
+    "Músicos en vivo y hora loca",
+    "Saxofonista, percusión, chispas frías y producción integral coordinados directamente con tu finca y wedding planner.",
   ],
 ] as const;
 /** The cover in three lines, each one something the application really does. */
 export const heroPoints = [
   [
-    "Precio al momento",
-    "La calculadora usa las tarifas publicadas y no pide ningún dato personal.",
+    "Cuéntanos tu boda o evento",
+    "Fecha, finca, invitados y estilo musical: lo necesario para diseñar la fiesta desde cero.",
   ],
   [
-    "Contratas en cinco pasos",
-    "Viaje, profesional, resumen, presupuesto y pago simulado.",
+    "Presupuesto claro al instante",
+    "Calcula una tarifa orientativa según tu evento y recibe nuestra propuesta cerrada tras confirmar disponibilidad.",
   ],
   [
-    "Hablas con el equipo",
-    "Siniestros y dudas por chat, con sus documentos en el mismo hilo.",
+    "Todo coordinado en tu portal",
+    "Revisa tu presupuesto, confirma los detalles técnicos y habla con tu DJ desde el área de clientes.",
   ],
 ] as const;
 /** What the team's home shows on entry, in its order. */
 export const deskGlance = [
-  "Pólizas en vigor",
-  "Cobrado en los últimos 30 días",
-  "Siniestros en curso",
-  "Pendientes del equipo",
+  "Próximas bodas y eventos confirmados",
+  "Solicitudes nuevas por revisar",
+  "Presupuestos pendientes de respuesta",
+  "Conversaciones directas con novios y clientes",
 ] as const;
-export const productOrigin = "Nació de un proyecto real.";
+export const productOrigin = "Una fiesta inolvidable empieza antes de encender la pista.";
 export const productLimits =
-  "Negocio de ejemplo con datos ficticios y pago simulado. No emite seguros reales ni cobra dinero.";
+  "B2B Events · Tarifas orientativas de ejemplo. La disponibilidad, el montaje técnico y el presupuesto final se confirman contigo sin cobros en línea.";
 export const productScope =
   "Pagos reales, envío de correo, firma electrónica, renovaciones y operación en producción requieren desarrollo adicional.";
-/** The three screens the landing and the README show, in the same order. */
+/** Three stages explained on the B2B Events service overview. */
 export const productCaptures = [
   {
     file: "customer-review.png",
-    title: "El cliente contrata",
+    title: "Define tu fiesta",
     caption:
-      "Viaje, profesional y resumen, con el precio a la vista antes de pedir el presupuesto.",
-    alt: "Área de cliente: resumen de un viaje profesional entre dos países, con puerto, buque, fechas y el precio estimado",
+      "Indica la fecha, la finca, las horas de barra libre, el equipo necesario y tus imprescindibles musicales.",
+    alt: "Formulario de solicitud para bodas y eventos de B2B Events",
   },
   {
     file: "team-pending.png",
-    title: "El administrador gestiona",
+    title: "Recibe tu propuesta técnica",
     caption:
-      "Arriba, el negocio de un vistazo. Debajo, lo que espera al equipo: una póliza por activar, un siniestro y una consulta.",
-    alt: "Espacio del equipo en tema oscuro: menú con Pendientes, Presupuestos, Pólizas, Siniestros, Mensajes y Clientes, las cifras del negocio y la cola de trabajo pendiente",
+      "Nuestro equipo revisa acústica, iluminación, desplazamiento y extras en directo para cerrar el presupuesto.",
+    alt: "Gestión de solicitudes y presupuestos de B2B Events",
   },
   {
     file: "claim-conversation.png",
-    title: "El chat",
+    title: "Coordina cada detalle en directo",
     caption:
-      "Cada siniestro conserva su conversación, sus documentos y las notas que solo ve el equipo.",
-    alt: "Conversación de un siniestro: mensaje del cliente, respuesta del equipo, nota interna y un último mensaje sin contestar, junto a la póliza y los documentos",
+      "Mantén mensajes, escaleta de canciones y montaje centralizados para llegar al gran día con todo atado.",
+    alt: "Conversación entre los novios y el equipo de B2B Events",
   },
 ] as const;
 export const customerJourney = [
-  ["Viaje", "Países, puertos, buque y fechas del desplazamiento."],
-  ["Profesional", "Quién viaja, cómo localizarlo y qué va a hacer."],
-  ["Resumen", "Los datos y las condiciones, antes de pedir precio."],
-  ["Presupuesto", "Precio según ruta y días, válido durante 24 horas."],
-  [
-    "Pago simulado",
-    "Se acepta sin tarjeta; la póliza espera la activación del equipo.",
-  ],
+  ["Evento", "Fecha, finca, tipo de celebración y horario."],
+  ["Tus datos", "Cómo contactar contigo para confirmar disponibilidad."],
+  ["Producción", "Sonido, iluminación, cabina y extras musicales."],
+  ["Presupuesto", "B2B Events ajusta y envía la propuesta definitiva."],
+  ["Confirmación", "Fecha bloqueada de mutuo acuerdo, sin pagos en esta web."],
 ] as const;
 export const teamMenu = [
   [
@@ -91,10 +88,10 @@ export const teamMenu = [
     "Lo que espera una acción del equipo, lo más antiguo primero.",
   ],
   ["Presupuestos", "Lo que piden los clientes, con su precio y su estado."],
-  ["Pólizas", "Por activar, programadas, en vigor, finalizadas y canceladas."],
-  ["Siniestros", "Estado, prioridad, responsable e importes orientativos."],
-  ["Mensajes", "Consultas y siniestros en hilos, con documentos y notas."],
-  ["Clientes", "La ficha de cada cliente con todo lo suyo."],
+  ["Reservas", "Bodas y eventos aceptados, programados y finalizados."],
+  ["Incidencias", "Cambios técnicos o detalles que requieren seguimiento."],
+  ["Mensajes", "Conversaciones con clientes y escaletas del evento."],
+  ["Clientes", "La ficha de cada pareja o empresa con todo su historial."],
 ] as const;
 export const engineeringClaims = [
   [

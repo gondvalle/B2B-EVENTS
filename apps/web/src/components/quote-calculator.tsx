@@ -13,14 +13,14 @@ export function QuoteCalculator({
   initial,
   today,
   href,
-  cardPayments = false,
+  hidePricePreview = false,
 }: {
-  cardPayments?: boolean;
   template: ProductTemplate;
   initial: Answers;
   today: string;
   /** Where contracting continues: the form, or the sign-in that leads to it. */
   href: string;
+  hidePricePreview?: boolean;
 }) {
   const [answers, setAnswers] = useState<Answers>(initial);
   const fields = pricingFields(template);
@@ -30,14 +30,14 @@ export function QuoteCalculator({
     price = rehearsePrice(template, answers);
   } catch (cause) {
     problem =
-      cause instanceof Error ? cause.message : "Revisa los datos del viaje.";
+      cause instanceof Error ? cause.message : "Revisa los datos del evento.";
   }
   const set = (id: string, value: string) =>
     setAnswers((current) => ({ ...current, [id]: value }));
   return (
     <form
       className="q-card"
-      aria-label="Calcula tu precio"
+      aria-label="Solicita una propuesta para tu evento"
       onSubmit={(event) => {
         event.preventDefault();
         if (!price) return;
@@ -51,10 +51,10 @@ export function QuoteCalculator({
       }}
     >
       <div className="q-head">
-        <p className="q-title">Calcula tu precio</p>
-        <p className="q-live">
+          <p className="q-title">Cuéntame tu evento</p>
+          <p className="q-live">
           <i aria-hidden="true" />
-          Tarifa publicada
+            Disponibilidad por confirmar
         </p>
       </div>
       <div className="q-grid">
@@ -86,37 +86,38 @@ export function QuoteCalculator({
           </label>
         ))}
       </div>
-      <div className="q-result" aria-live="polite">
-        {price && price.amountMinor !== null ? (
-          <>
-            <p className="q-label">Precio del viaje</p>
-            <p className="q-price">{money(price.amountMinor)}</p>
-            <dl className="q-cells">
-              <div>
-                <dt>Días</dt>
-                <dd>{price.days}</dd>
-              </div>
-              {template.pricing.kind === "per_day" && (
+      {!hidePricePreview && (
+        <div className="q-result" aria-live="polite">
+          {price && price.amountMinor !== null ? (
+            <>
+              <p className="q-label">Precio orientativo</p>
+              <p className="q-price">{money(price.amountMinor)}</p>
+              <dl className="q-cells">
                 <div>
-                  <dt>Por día</dt>
-                  <dd>{money(price.amountMinor / price.days)}</dd>
+                  <dt>{price.days === 1 ? "Duración" : "Días"}</dt>
+                  <dd>{price.days === 1 ? "1 día" : price.days}</dd>
                 </div>
-              )}
-            </dl>
-          </>
-        ) : (
-          <p className="q-problem">
-            {problem || "Te enviaremos el precio tras revisar tu solicitud."}
-          </p>
-        )}
-      </div>
+                {template.pricing.kind === "per_day" && (
+                  <div>
+                    <dt>Por día</dt>
+                    <dd>{money(price.amountMinor / price.days)}</dd>
+                  </div>
+                )}
+              </dl>
+            </>
+          ) : (
+            <p className="q-problem">
+              {problem || "Te enviaremos el precio tras revisar tu solicitud."}
+            </p>
+          )}
+        </div>
+      )}
       <button className="l-btn l-btn--white q-go" disabled={!price}>
-        Contratar ahora <ArrowRight size={16} aria-hidden="true" />
+        Solicitar presupuesto <ArrowRight size={16} aria-hidden="true" />
       </button>
       <p className="q-fine">
-        {template.term.kind === "date_range" &&
-          "Cuentan el primer y el último día. "}
-        {cardPayments ? "Pago con tarjeta." : "Pago simulado, sin tarjeta."}
+        La solicitud no reserva la fecha ni genera cobros. El precio final se
+        confirma en el presupuesto.
       </p>
     </form>
   );

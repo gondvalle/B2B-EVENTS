@@ -4,6 +4,7 @@ import { Operations, type OperationsPort } from "@quilla/application";
 import {
   DomainError,
   businessDate,
+  djEvent,
   maritimeCover,
   type Actor,
   type Brand,
@@ -15,10 +16,16 @@ export const exampleBrand: Brand = {
   accent: "#1689eb",
   monogram: "Q",
 };
+export const djBrand: Brand = {
+  name: "DJ",
+  tagline: "Música para bodas, fiestas y eventos.",
+  accent: "#8b5cf6",
+  monogram: "DJ",
+};
 /** `joined` is the day, relative to today, on which each profile was created. */
 export const exampleTeam = {
-  name: "Alex Moreno",
-  email: "team@quilla.test",
+  name: "Del Valle",
+  email: "delvalle@quilla.test",
   joined: -30,
 };
 export const exampleCustomers = {
@@ -222,6 +229,18 @@ export function openExampleBusiness(
   if (!isNewInstallation(repo, workspaceId)) return false;
   repo.ensureWorkspace(workspaceId, exampleBrand);
   repo.insertProduct(workspaceId, maritimeCover, now.toISOString());
+  return true;
+}
+
+/** Starts this personal DJ adaptation with a clean catalogue and brand. */
+export function openDjBusiness(
+  repo: Installation,
+  workspaceId: string,
+  now = new Date(),
+) {
+  if (!isNewInstallation(repo, workspaceId)) return false;
+  repo.ensureWorkspace(workspaceId, djBrand);
+  repo.insertProduct(workspaceId, djEvent, now.toISOString());
   return true;
 }
 

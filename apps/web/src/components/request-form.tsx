@@ -55,7 +55,11 @@ export function RequestForm({
   const template = product.template;
   const journey = journeyStages(
     template,
-    payment === "stripe" ? "Pago" : undefined,
+    template.id === "dj-event"
+      ? "Confirmación"
+      : payment === "stripe"
+        ? "Pago"
+        : undefined,
   );
   const { voyage: maritime, personal: hasPersonal, form: steps } = journey;
   const last = steps.length - 1;
@@ -389,7 +393,9 @@ export function RequestForm({
           <p className="muted">
             {price
               ? `${price.days} días · ${dateLabel(price.start)} → ${dateLabel(price.end)}`
-              : maritime
+              : template.id === "dj-event"
+                ? "Elige el tipo de evento y la fecha para ver una tarifa orientativa."
+                : maritime
                 ? "Elige el trayecto y las fechas para ver el precio."
                 : "Elige la modalidad y la fecha de inicio para ver el precio."}
           </p>
@@ -411,7 +417,9 @@ export function RequestForm({
           <p className="notice">
             {payment === "stripe"
               ? "Pagarás con tarjeta a través de Stripe cuando aceptes el presupuesto."
-              : "Tarifas de ejemplo y pago simulado: no se cobra dinero ni se contrata un servicio real."}
+              : template.id === "dj-event"
+                ? "Solicitud sin cobro. La fecha solo queda confirmada cuando el DJ acepta la disponibilidad y ambas partes acuerdan las condiciones."
+                : "Tarifas de ejemplo y pago simulado: no se cobra dinero ni se contrata un servicio real."}
           </p>
           <a className="text-link" href="/portal/messages/new">
             ¿Tienes una duda? Escribe al equipo ↗

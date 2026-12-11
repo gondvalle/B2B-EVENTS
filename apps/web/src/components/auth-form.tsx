@@ -15,12 +15,12 @@ export function AuthForm({
   const [email, setEmail] = useState(
     !register && demo
       ? demo === "team"
-        ? "team@quilla.test"
-        : "mira@quilla.test"
+        ? "delvalle@quilla.test"
+        : ""
       : "",
   );
   const [password, setPassword] = useState(
-    !register && demo ? "SetSail2026!" : "",
+    !register && demo ? "gonzalo2026" : "",
   );
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -28,37 +28,23 @@ export function AuthForm({
     <div className="stack">
       {!register && (
         <div className="demo-picker">
-          <p className="eyebrow">
-            Entrar con una cuenta del negocio de ejemplo
-          </p>
+          <p className="eyebrow">Acceso equipo B2B Events</p>
           <div className="row">
             <button
               type="button"
               className="button secondary small"
-              aria-pressed={email === "team@quilla.test"}
+              aria-pressed={email === "delvalle@quilla.test"}
               onClick={() => {
-                setEmail("team@quilla.test");
-                setPassword("SetSail2026!");
+                setEmail("delvalle@quilla.test");
+                setPassword("gonzalo2026");
               }}
             >
               Entrar como administrador
             </button>
-            <button
-              type="button"
-              className="button secondary small"
-              aria-pressed={email === "mira@quilla.test"}
-              onClick={() => {
-                setEmail("mira@quilla.test");
-                setPassword("SetSail2026!");
-              }}
-            >
-              Entrar como cliente
-            </button>
           </div>
           <p className="muted">
-            {(email ? email === "team@quilla.test" : demo === "team")
-              ? "Atiende lo pendiente, activa lo contratado y responde a tus clientes."
-              : "Contrata paso a paso, consulta lo contratado y escribe al equipo."}
+            Administra solicitudes, prepara presupuestos y responde a clientes.
+            Los clientes pueden crear una cuenta desde el enlace de registro.
           </p>
         </div>
       )}
@@ -89,9 +75,11 @@ export function AuthForm({
             } else
               window.location.assign(
                 register
-                  ? "/portal"
-                  : email !== "team@quilla.test" &&
-                      ["bicycle", "maritime"].includes(journey ?? "")
+                  ? journey && ["dj-event", "bicycle", "maritime"].includes(journey)
+                    ? `/portal/new?product=${encodeURIComponent(journey)}`
+                    : "/portal"
+                  : email !== "delvalle@quilla.test" &&
+                      ["bicycle", "maritime", "dj-event"].includes(journey ?? "")
                     ? `/portal/new?product=${journey}`
                     : "/desk",
               );
@@ -151,7 +139,18 @@ export function AuthForm({
         {register
           ? "¿Ya tienes una cuenta?"
           : "¿Quieres crear tu propia cuenta de prueba?"}{" "}
-        <Link className="text-link" href={register ? "/login" : "/register"}>
+        <Link
+          className="text-link"
+          href={
+            register
+              ? journey
+                ? `/login?journey=${encodeURIComponent(journey)}`
+                : "/login"
+              : journey
+                ? `/register?journey=${encodeURIComponent(journey)}`
+                : "/register"
+          }
+        >
           {register ? "Iniciar sesión" : "Crear cuenta"}
         </Link>
       </p>

@@ -16,7 +16,7 @@ export function businessName() {
   try {
     return repository.brand(installationId).name;
   } catch {
-    return "Quilla";
+    return "B2B Events";
   }
 }
 
@@ -78,8 +78,7 @@ export function LegalPage({
       </ol>
       <footer>
         <p>
-          Negocio de ejemplo · datos ficticios · pago simulado. Quilla es
-          software de código abierto con licencia MIT.
+          B2B Events · tarifas orientativas · sin cobros en línea.
         </p>
       </footer>
     </main>

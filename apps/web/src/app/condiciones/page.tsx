@@ -8,45 +8,44 @@ export default function Page() {
     <LegalPage
       title="Condiciones del servicio"
       other={{ href: "/privacidad", label: "Política de privacidad" }}
-      intro={`Estas condiciones regulan el uso de la web y del área de cliente de ${name}, donde puedes pedir presupuestos, contratar seguros, comunicar siniestros y hablar con el equipo. Al crear una cuenta o contratar, las aceptas.`}
+      intro={`Estas condiciones son un borrador para la web de servicios de DJ ${name}. Aquí puedes enviar solicitudes para bodas, fiestas y otros eventos y conversar sobre un presupuesto. Deben completarse y revisarse antes de ofrecer el servicio al público.`}
       sections={[
         {
           title: "Quiénes somos",
           body: [
-            `${name} es un intermediario de seguros: [razón social], NIF [NIF], domicilio en [dirección completa], inscrito en el registro de la Dirección General de Seguros y Fondos de Pensiones con la clave [clave de inscripción]. Dispone de seguro de responsabilidad civil profesional [datos de la póliza].`,
-            `Como intermediario, ${name} te ofrece y gestiona seguros, pero la aseguradora es quien asume el riesgo. El nombre de la aseguradora y las condiciones de cada producto figuran en tu presupuesto y en tu contrato.`,
+            `El titular del servicio es [nombre legal o nombre artístico], con domicilio en [dirección], NIF [NIF] y correo de contacto [correo]. Completa estos datos antes de publicar la web.`,
+            "La web permite solicitar disponibilidad y recibir una propuesta. Enviar una solicitud no confirma que la fecha esté libre ni constituye una reserva.",
           ],
         },
         {
           title: "Tu cuenta",
           body: [
-            "Para contratar necesitas una cuenta con datos verdaderos y actuales. Eres responsable de guardar tu contraseña y de lo que se haga con tu cuenta. Avísanos si crees que alguien más puede acceder a ella.",
+            "Para solicitar el servicio, proporciona datos correctos y actualizados. Protege tu contraseña y avisa al titular si crees que alguien más puede acceder a tu cuenta.",
           ],
         },
         {
           title: "Presupuestos y contratación",
           body: [
-            "Un presupuesto se calcula con los datos que nos das y con las tarifas publicadas en ese momento. Tiene un plazo de validez que aparece en pantalla. Si los datos cambian o caduca, hay que pedir otro.",
-            "El contrato se perfecciona cuando aceptas el presupuesto y se registra el pago. Después, nuestro equipo revisa los datos y confirma la activación. Hasta que no se confirma, la cobertura no está en vigor [ajustar a la práctica real del negocio].",
-            "Las condiciones aceptadas quedan guardadas tal como las aceptaste: un cambio posterior en el producto no modifica tu contrato.",
+            "Los precios publicados en esta adaptación son orientativos y pueden no incluir desplazamiento, horas adicionales o equipo especial. La propuesta final debe indicar claramente el alcance, el importe y su vigencia.",
+            "No se cobra ni se confirma una reserva desde esta web. La fecha solo se considera reservada cuando el DJ confirma la disponibilidad y ambas partes aceptan por escrito las condiciones acordadas.",
           ],
         },
         {
-          title: "Precio y pago",
+          title: "Precio y pagos",
           body: [
-            "Los precios se muestran en euros con los impuestos que correspondan. Se pagan por los medios que ofrezca el servicio [por ejemplo, tarjeta]. Tras el pago puedes descargar el recibo desde tu contrato.",
+            "Esta web no procesa pagos en línea. El presupuesto debe especificar el precio, impuestos aplicables, forma y calendario de pago, cancelaciones y cualquier señal que se acuerde directamente con el DJ.",
           ],
         },
         {
-          title: "Cancelación y desistimiento",
+          title: "Cambios y cancelaciones",
           body: [
-            "Puedes cancelar antes de que el contrato se active. Una vez activo, el derecho de desistimiento y las devoluciones dependen del tipo de seguro y de lo que diga la ley y el contrato [completar: plazo de 14 o 30 días según el producto, y exclusiones].",
+            "Completa las condiciones de cancelación, cambios de fecha, sustitución del DJ y devolución de cualquier señal antes de ofrecer el servicio.",
           ],
         },
         {
-          title: "Siniestros",
+          title: "El día del evento",
           body: [
-            "Si ocurre algo cubierto, comunícalo desde tu área de cliente lo antes posible, con la fecha, el lugar y una descripción clara, y adjunta los documentos que pidamos. El equipo te responderá en la misma conversación. La decisión sobre la cobertura y el importe se basa en las condiciones de tu contrato.",
+            "Acordad previamente horarios de montaje y desmontaje, acceso al lugar, requisitos técnicos, pausas, horas extra y un contacto para el día del evento.",
           ],
         },
         {
@@ -64,7 +63,7 @@ export default function Page() {
         {
           title: "Reclamaciones",
           body: [
-            "Si no estás conforme, escríbenos a [correo de atención al cliente] o al servicio de atención al cliente: [datos]. Si no te satisface la respuesta, puedes acudir a la Dirección General de Seguros y Fondos de Pensiones.",
+            "Para consultas o reclamaciones escribe a [correo de atención al cliente]. Completa cualquier información adicional obligatoria para tu actividad.",
           ],
         },
         {

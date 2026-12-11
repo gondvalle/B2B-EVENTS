@@ -35,10 +35,9 @@ export default function Page() {
           <code>{quickStart.join("\n")}</code>
         </pre>
         <p>
-          <code>pnpm db:setup</code> crea el negocio de ejemplo solo en una
-          instalación nueva: un producto marítimo publicado, catorce clientes
-          ficticios, pólizas en distintos estados, un siniestro en revisión y
-          una consulta sin responder. Una instalación que ya existe no se toca.
+          <code>pnpm db:setup</code> crea una instalación para servicios de DJ,
+          con un producto publicado, tarifas orientativas y sin clientes ni
+          solicitudes ficticias. Una instalación que ya existe no se toca.
         </p>
       </section>
       <section id="garantias">
@@ -93,8 +92,8 @@ export default function Page() {
         <h2>Adaptarlo, y hasta dónde llega.</h2>
         <p>
           En «Adáptalo a tu negocio» el propietario edita el producto publicado
-          o añade otro servicio desde una plantilla: el seguro marítimo, un
-          taller de bicicletas o un seguro de coche. Cambia preguntas, precios,
+          o añade otro servicio desde una plantilla: eventos de DJ, un seguro
+          marítimo, un taller de bicicletas o un seguro de coche. Cambia preguntas, precios,
           duración, condiciones y nombres; guarda un borrador, lo prueba y lo
           publica. El menú toma sus nombres de lo publicado y vuelve a los
           neutros cuando los productos no comparten vocabulario.

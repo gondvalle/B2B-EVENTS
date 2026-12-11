@@ -7,6 +7,58 @@ export const maritimeCountries = [
   { value: "pt", label: "Portugal", region: "Europa" },
   { value: "us", label: "Estados Unidos", region: "Norteamérica" },
 ];
+/** A DJ booking request, priced by event type. Rates are editable example values. */
+export const djEvent = validateTemplate({
+  schemaVersion: 1,
+  id: "dj-event",
+  version: 1,
+  name: "Sesión de DJ para eventos",
+  summary:
+    "Solicita disponibilidad y presupuesto para una sesión de DJ en una boda, fiesta privada o evento de empresa.",
+  category: "DJ para bodas, fiestas y eventos",
+  accent: "#8b5cf6",
+  icon: "briefcase",
+  labels: { subject: "Evento", agreement: "Reserva", case: "Incidencia" },
+  fields: [
+    { id: "eventType", label: "Tipo de evento", type: "select", required: true, options: [
+      { value: "wedding", label: "Boda" },
+      { value: "private", label: "Fiesta privada" },
+      { value: "corporate", label: "Evento de empresa" },
+      { value: "other", label: "Otro evento" },
+    ] },
+    { id: "eventDate", label: "Fecha del evento", type: "date", required: true },
+    { id: "venue", label: "Lugar o sala", type: "text", required: true },
+    { id: "city", label: "Ciudad", type: "text", required: true },
+    { id: "guestCount", label: "Invitados aproximados", type: "number", required: false, min: 1, max: 10000 },
+    { id: "hours", label: "Horas de sesión", type: "number", required: true, min: 1, max: 12, help: "La duración final se confirma en el presupuesto." },
+    { id: "musicStyle", label: "Estilo musical y canciones imprescindibles", type: "text", required: false },
+    { id: "equipment", label: "Equipo que necesitas", type: "select", required: true, options: [
+      { value: "full", label: "Sonido e iluminación" },
+      { value: "sound", label: "Solo sonido" },
+      { value: "lighting", label: "Solo iluminación" },
+      { value: "none", label: "Solo necesito DJ; el lugar tiene equipo" },
+    ] },
+    { id: "fullName", label: "Tu nombre", type: "text", required: true },
+    { id: "email", label: "Correo electrónico", type: "email", required: true },
+    { id: "phone", label: "Teléfono", type: "text", required: true },
+    { id: "notes", label: "Detalles del evento", type: "text", required: false },
+  ],
+  pricing: { kind: "fixed", currency: "EUR", rules: [
+    { when: { eventType: "wedding" }, amountMinor: 65000 },
+    { when: { eventType: "private" }, amountMinor: 35000 },
+    { when: { eventType: "corporate" }, amountMinor: 50000 },
+    { when: { eventType: "other" }, amountMinor: 40000 },
+  ] },
+  term: { kind: "fixed_days", startField: "eventDate", days: 1 },
+  requirements: ["Fecha, horario y ubicación del evento", "Tipo de evento y equipo disponible", "Datos para contactar contigo"],
+  conditions: [
+    "La solicitud no confirma disponibilidad ni reserva la fecha. El DJ confirmará personalmente el evento.",
+    "El importe mostrado es orientativo y parte de la tarifa base por tipo de evento; desplazamiento, horas extra y necesidades especiales se concretan en el presupuesto.",
+    "La reserva queda confirmada cuando el DJ acepta el presupuesto y ambas partes acuerdan las condiciones. No se cobran pagos en esta web.",
+    "Podrás consultar el estado de tu solicitud y hablar con el DJ desde tu área de cliente.",
+  ],
+  scenarios: [{ name: "Fiesta privada", input: { eventType: "private", eventDate: "2027-06-12", venue: "Sala de ejemplo", city: "Madrid", hours: 5, equipment: "full", fullName: "Cliente de ejemplo", email: "cliente@example.test", phone: "600000000" }, expectedMinor: 35000 }],
+});
 const countryOptions = maritimeCountries.map(({ value, label }) => ({
   value,
   label,
@@ -309,4 +361,4 @@ export const bicycleCare = validateTemplate({
   }),
 });
 /** The example business publishes the first; the others are bases for adapting it. */
-export const starterTemplates = [maritimeCover, bicycleCare, automobile];
+export const starterTemplates = [djEvent, maritimeCover, bicycleCare, automobile];

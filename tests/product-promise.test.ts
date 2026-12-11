@@ -1,62 +1,43 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import {
   bicycleCare,
+  djEvent,
   maritimeCover,
   calculatePrice,
   describeTemplate,
+  starterTemplates,
 } from "@quilla/domain";
 import {
-  productCaptures,
-  productOrigin,
   productPromise,
-  quickStart,
+  siteHeadline,
 } from "../apps/web/src/content/product";
 import { landingExamples } from "../apps/web/src/content/examples";
 
-it("keeps the public promise identical in the landing, the README and the product guide", () => {
-  for (const file of ["README.md", "docs/product.md"])
-    expect(readFileSync(file, "utf8")).toContain(productPromise);
-});
-
-it("shows the same three captures and the same three commands in the README and the landing", () => {
+it("describes the DJ service consistently in the landing and README", () => {
   const readme = readFileSync("README.md", "utf8");
-  const shown = [...readme.matchAll(/docs\/screenshots\/[\w/.-]+\.png/g)].map(
-    ([path]) => path,
-  );
-  expect(shown).toEqual(
-    productCaptures.map(
-      (capture) => `docs/screenshots/maritime/${capture.file}`,
-    ),
-  );
-  // A README that points at a capture nobody has taken shows a broken image.
-  for (const path of shown) expect(existsSync(path), path).toBe(true);
-  expect(readme).toContain(["```sh", ...quickStart, "```"].join("\n"));
-  expect(readme).toContain(productOrigin);
+  expect(readme).toContain("DJ para bodas, fiestas privadas y eventos de empresa");
+  expect(readme).toContain(productPromise);
+  expect(siteHeadline).toContain("evento");
 });
 
-it("presents the maritime product first and computes both illustrations from actual rules", () => {
-  const examples = landingExamples(new Date("2030-06-01T12:00:00Z"));
-  expect(examples.map((example) => example.id)).toEqual([
-    "maritime",
-    "bicycle",
-  ]);
-  expect(examples[0]).toMatchObject({
-    amountMinor: 3950,
-    days: 5,
-    name: maritimeCover.name,
-    menu: "Presupuestos · Pólizas · Siniestros",
+it("explains the DJ request and labels its example prices", () => {
+  const readme = readFileSync("README.md", "utf8");
+  expect(readme).toContain("horas de sesión");
+  expect(readme).toContain("no confirma disponibilidad ni reserva la fecha");
+  expect(readme).toContain("350 €");
+});
+
+it("starts the catalogue with the DJ event service and calculates its example tariff", () => {
+  expect(starterTemplates[0]?.id).toBe("dj-event");
+  expect(djEvent.term).toEqual({
+    kind: "fixed_days",
+    startField: "eventDate",
+    days: 1,
   });
-  expect(examples[1]).toMatchObject({
-    amountMinor: 13900,
-    days: 365,
-    name: bicycleCare.name,
-    menu: "Presupuestos · Planes de mantenimiento · Solicitudes de reparación",
-  });
-  expect(
-    examples.every((example) => example.period.startsWith("2 jun 2030")),
-  ).toBe(true);
-  expect(describeTemplate(bicycleCare).duration).toContain("365 días");
+  expect(calculatePrice(djEvent, djEvent.scenarios[0]!.input).amountMinor).toBe(
+    35000,
+  );
 });
 
 it("calculates maintenance without purchase value or frame number", () => {

@@ -13,7 +13,7 @@ export default function Page() {
         {
           title: "Quién es el responsable",
           body: [
-            `El responsable del tratamiento es ${name}, intermediario de seguros: [razón social], NIF [NIF], domicilio en [dirección completa]. Puedes escribirnos a [correo de contacto de privacidad].`,
+            `El responsable del tratamiento será la persona o negocio que gestione ${name}: [nombre legal], NIF [NIF], domicilio [dirección] y correo de privacidad [correo]. Completa estos datos antes de publicar la web.`,
             "Si hemos nombrado un delegado de protección de datos, su contacto es [contacto del delegado, o «no aplica»].",
           ],
         },
@@ -22,22 +22,21 @@ export default function Page() {
           body: [
             [
               "Datos de la cuenta: nombre, correo electrónico y contraseña (guardada de forma cifrada).",
-              "Datos del presupuesto y del contrato: los que indicas en el formulario (por ejemplo fechas, destino y tipo de trabajo) y el importe.",
-              "Datos de pago: el importe, la fecha y la forma de pago. Nunca guardamos el número de tu tarjeta.",
-              "Datos de siniestros y mensajes: lo que cuentas en cada conversación y los documentos que adjuntas.",
+              "Datos de la solicitud de evento: fecha, lugar, ciudad, horario, tipo de celebración, estilo musical y equipo solicitado.",
+              "Datos de contacto: nombre, correo electrónico y teléfono.",
+              "Mensajes y archivos que decidas compartir para organizar el evento.",
               "Datos técnicos mínimos para que la sesión funcione y para la seguridad del servicio.",
             ],
-            "No te pedimos categorías especiales de datos, como los de salud. Si un siniestro te lleva a compartirlos, usaremos solo lo necesario para gestionarlo.",
+            "No incluyas datos sensibles de invitados u otras personas en la solicitud.",
           ],
         },
         {
           title: "Para qué y con qué base legal",
           body: [
             [
-              "Presupuestar, contratar y gestionar tu seguro: es necesario para la relación contigo (artículo 6.1.b del RGPD).",
-              "Tramitar siniestros y atender tus consultas: es necesario para esa misma relación.",
-              "Enviarte avisos sobre tu contrato, tu pago o tus conversaciones: forman parte del servicio contratado.",
-              "Cumplir obligaciones legales de intermediación de seguros, fiscales y de prevención del fraude (artículo 6.1.c).",
+              "Responder a tu solicitud de disponibilidad y preparar una propuesta para tu evento.",
+              "Mantener tu cuenta y las conversaciones relacionadas con la organización del evento.",
+              "Cumplir las obligaciones legales aplicables al negocio.",
               "Mantener la seguridad y mejorar el servicio con datos agregados: interés legítimo (artículo 6.1.f).",
             ],
             "No usamos tus datos para decisiones automatizadas con efectos jurídicos ni para publicidad de terceros.",
@@ -54,8 +53,7 @@ export default function Page() {
           body: [
             "Solo con quien hace falta para prestarte el servicio:",
             [
-              "Las aseguradoras con las que se contrata tu póliza: [nombres].",
-              "Proveedores que nos prestan servicios con un contrato de encargado del tratamiento: alojamiento [proveedor], envío de correo [por ejemplo Resend, si está activado] y cobro de pagos [por ejemplo Stripe, si está activado].",
+              "Proveedores técnicos necesarios para alojar la web y gestionar mensajes: [completar con proveedores reales].",
               "Administraciones, jueces y autoridades cuando una ley nos obliga.",
             ],
             "Si algún proveedor trata datos fuera del Espacio Económico Europeo, lo hacemos con garantías adecuadas, como las cláusulas contractuales tipo de la Comisión Europea.",
@@ -77,7 +75,7 @@ export default function Page() {
         {
           title: "Seguridad",
           body: [
-            "Cada cliente solo ve sus propios contratos y conversaciones, las contraseñas se guardan cifradas y el acceso del equipo depende de su función. Aun así, ningún sistema es infalible: si hubiera una brecha que te afecte, te lo diremos como exige la ley.",
+            "El acceso a solicitudes y conversaciones se limita según el tipo de cuenta. Completa esta sección con las medidas reales que adoptes para proteger los datos.",
           ],
         },
         {

@@ -58,7 +58,7 @@ function Icon({ name }: { name: IconName }) {
 }
 
 export function BrandMark({
-  name = "Quilla",
+  name = "B2B Events",
   compact = false,
 }: {
   name?: string;
@@ -69,15 +69,15 @@ export function BrandMark({
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        strokeWidth="2.4"
+        strokeWidth="2"
         strokeLinecap="round"
         role={compact ? "img" : undefined}
         aria-label={compact ? name : undefined}
         aria-hidden={compact ? undefined : true}
         focusable="false"
       >
-        <circle cx="12" cy="10" r="7" stroke="currentColor" />
-        <path className="brand-keel" d="M4 20c5 3 11 3 16-2" />
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" />
+        <circle className="brand-keel" cx="12" cy="12" r="3" />
       </svg>
       {!compact && <span>{name}</span>}
     </span>
